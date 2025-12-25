@@ -12,28 +12,44 @@
 
     <h1>Simulador de Equity</h1>
 
-    <section class="controls">
-      <label>Jugadores:</label>
-      <select id="players">
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6">6</option>
-        <option value="7">7</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-      </select>
+<section class="controls">
+  <h2>Jugadores</h2>
+  <div id="player-slots" class="mini-slots">
+    <div class="mini-slot" data-value="2">2</div>
+    <div class="mini-slot" data-value="3">3</div>
+    <div class="mini-slot" data-value="4">4</div>
+    <div class="mini-slot" data-value="5">5</div>
+    <div class="mini-slot" data-value="6">6</div>
+    <div class="mini-slot" data-value="7">7</div>
+  </div>
 
-      <label>Iteraciones Monte Carlo:</label>
-      <input id="iters" type="number" value="10000" min="1000" step="1000" />
-    </section>
+  <h2>Iteraciones</h2>
+  <div id="iter-slots" class="mini-slots">
+    <div class="mini-slot" data-value="10000">10K</div>
+    <div class="mini-slot" data-value="50000">50K</div>
+    <div class="mini-slot" data-value="100000">100K</div>
+  </div>
+
+  <!-- Campos ocultos para que montecarlo.js siga funcionando igual -->
+  <input id="players" type="hidden" value="2" />
+  <input id="iters" type="hidden" value="10000" />
+</section>
+
 
     <section class="cards">
       <h2>Selecciona tus 7 cartas</h2>
       <p class="hint">Las 2 primeras son tu mano. Las 5 siguientes son el board.</p>
 
-      <div id="card-rows"></div>
+      <!-- NUEVA UI: 7 slots en fila -->
+      <div id="card-slots" class="slots">
+        <div class="slot" data-index="0" title="Carta 1 (mano)"></div>
+        <div class="slot" data-index="1" title="Carta 2 (mano)"></div>
+        <div class="slot" data-index="2" title="Carta 3 (board)"></div>
+        <div class="slot" data-index="3" title="Carta 4 (board)"></div>
+        <div class="slot" data-index="4" title="Carta 5 (board)"></div>
+        <div class="slot" data-index="5" title="Carta 6 (board)"></div>
+        <div class="slot" data-index="6" title="Carta 7 (board)"></div>
+      </div>
     </section>
 
     <button id="run">Simular</button>
@@ -42,15 +58,14 @@
 
   </div>
 
-  <!-- Tu UI -->
-  <script src="ui.js"></script>
-
-  <!-- Tu evaluador -->
+  <!-- Evaluador primero, para tener RANKS/SUITS disponibles -->
   <script src="evaluator.js"></script>
 
-  <script src="engine.js"></script> <!-- AQUÍ -->
+  <!-- UI de slots + picker -->
+  <script src="ui.js"></script>
 
-  <!-- Tu Montecarlo -->
+  <!-- Lógica Monte Carlo -->
+  <script src="engine.js"></script>
   <script src="montecarlo.js"></script>
 
 </body>
