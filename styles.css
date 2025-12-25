@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 480px;
+  margin: auto;
+  padding: 16px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.controls, .cards {
+  background: #161b22;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+}
+
+select, input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: none;
+  background: #0d1117;
+  color: white;
+}
+
+#run {
+  width: 100%;
+  padding: 12px;
+  background: #238636;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+#output {
+  background: #161b22;
+  padding: 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+
+.card-row {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #30363d;
+}
+
+.card-row-label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #c9d1d9;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.card-btn {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.card-btn.active {
+  background: #238636;
+  border-color: #2ea043;
+}
+
+.card-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}

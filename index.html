@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simulador Equity Poker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <h1>Simulador de Equity</h1>
+
+    <section class="controls">
+      <label>Jugadores:</label>
+      <select id="players">
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+      </select>
+
+      <label>Iteraciones Monte Carlo:</label>
+      <input id="iters" type="number" value="10000" min="1000" step="1000" />
+    </section>
+
+    <section class="cards">
+      <h2>Selecciona tus 7 cartas</h2>
+      <p class="hint">Las 2 primeras son tu mano. Las 5 siguientes son el board.</p>
+
+      <div id="card-rows"></div>
+    </section>
+
+    <button id="run">Simular</button>
+
+    <pre id="output">Esperando...</pre>
+
+  </div>
+
+  <!-- Tu UI -->
+  <script src="ui.js"></script>
+
+  <!-- Tu evaluador -->
+  <script src="evaluator.js"></script>
+
+  <script src="engine.js"></script> <!-- AQUÍ -->
+
+  <!-- Tu Montecarlo -->
+  <script src="montecarlo.js"></script>
+
+</body>
+</html>
